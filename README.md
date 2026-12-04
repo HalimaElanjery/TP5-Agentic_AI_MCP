@@ -1,118 +1,137 @@
-
-# TP5 — Agentic AI, LangChain, LangGraph et MCP
+# TP5 — Agentic AI : LangChain, LangGraph et MCP
 
 ## 1. Présentation du projet
 
-Ce travail pratique porte sur la conception et le développement
-d'agents intelligents utilisant LangChain, LangGraph et le protocole MCP.
+Ce travail pratique porte sur la conception, le développement et l'expérimentation de systèmes d'intelligence artificielle agentique à l'aide de **LangChain, LangGraph et du Model Context Protocol (MCP)**.
 
-Le projet comprend quatre parties principales :
+L'objectif est de mettre en œuvre des agents intelligents capables d'utiliser des outils, de conserver un contexte conversationnel, d'exploiter des sources documentaires et de collaborer au sein de workflows orchestrés.
 
-- Partie A : Développement d'agents avec LangChain.
-- Partie B : Construction de workflows avec LangGraph.
-- Partie C : Communication avec des serveurs MCP.
-- Partie D : Réalisation d'un système multi-agents Smart SAV AI.
+Le projet est organisé autour de quatre axes principaux :
 
-## 2. Technologies utilisées
+- **Partie A — LangChain :** création et configuration d'agents intelligents.
+- **Partie B — LangGraph :** conception de workflows et de systèmes multi-agents.
+- **Partie C — MCP :** communication entre des clients IA et des serveurs exposant des outils.
+- **Partie D — Smart SAV AI :** développement d'une application intelligente de service après-vente.
 
-- Python
-- LangChain
-- LangGraph
-- Ollama
-- Qwen3:1.7b
-- Nomic Embed Text
-- ChromaDB
-- MCP (Model Context Protocol)
-- MCP Inspector
-- n8n
-- Streamlit
-- CLIP
-- PyTorch
-- Hugging Face Transformers
-- uv
-- Git et GitHub
+## 2. Environnement technique
 
-## 3. Partie A — LangChain
+Le projet s'appuie sur les technologies et outils suivants :
 
-Cette partie aborde les concepts suivants :
+| Catégorie | Technologies |
+|---|---|
+| Langage | Python |
+| Frameworks agentiques | LangChain, LangGraph |
+| Modèles de langage | Ollama, Qwen3:1.7b |
+| Embeddings | Nomic Embed Text |
+| Recherche vectorielle | ChromaDB |
+| Communication entre agents et outils | MCP, MCP Inspector |
+| Automatisation | n8n |
+| Interface utilisateur | Streamlit |
+| Intelligence artificielle visuelle | CLIP, PyTorch, Hugging Face Transformers |
+| Gestion des dépendances | uv |
+| Versionnement | Git et GitHub |
 
-- Création d'un agent simple.
-- Ajout d'une mémoire conversationnelle.
-- Création et intégration d'outils.
-- Utilisation de DuckDuckGo, Tavily et PythonREPLTool.
-- Dynamic Model Middleware.
-- Dynamic Prompt Middleware.
-- Tool Error Handling.
-- Guardrails.
-- Human In The Loop.
-- Chatbot basé sur un RAG agentique.
+## 3. Partie A — Développement d'agents avec LangChain
 
-Notebook : `agentic_ai_with_langchain_V3.ipynb`
+Cette première partie est consacrée à la découverte et à la mise en œuvre des principaux mécanismes de LangChain.
 
-## 4. Partie B — LangGraph
+Les travaux réalisés couvrent notamment :
 
-Cette partie présente :
+- La création d'agents conversationnels simples.
+- L'intégration d'une mémoire conversationnelle.
+- La définition et l'utilisation d'outils externes.
+- L'exploitation de DuckDuckGo, Tavily et PythonREPLTool.
+- Le Dynamic Model Middleware pour adapter le modèle utilisé.
+- Le Dynamic Prompt Middleware pour personnaliser les instructions.
+- La gestion des erreurs liées à l'utilisation des outils.
+- La mise en place de mécanismes de Guardrails.
+- L'intégration du Human-in-the-Loop.
+- Le développement d'un chatbot reposant sur une approche Agentic RAG.
 
-- Basic Graph.
-- Conditional Edges.
-- Graphes avec boucles.
-- Agents avec outils.
-- Streaming.
-- Mémoire conversationnelle.
-- Agentic RAG.
-- Multi Agent System.
-- Human In The Loop.
-- Medical MAS.
-- LangGraph Studio.
-- Interface Streamlit.
+**Notebook principal :** `agentic_ai_with_langchain_V3.ipynb`
 
-Notebook : `demo_langgraph.ipynb`
+## 4. Partie B — Conception de workflows avec LangGraph
 
-Les exemples médicaux sont uniquement des simulations pédagogiques.
+Cette partie explore LangGraph pour construire des workflows structurés, conditionnels et capables de gérer des interactions complexes entre plusieurs agents.
 
-## 5. Partie C — MCP
+Les concepts expérimentés comprennent :
 
-Un serveur MCP a été développé avec deux outils :
+- La création de graphes de base (Basic Graph).
+- L'utilisation des arêtes conditionnelles (Conditional Edges).
+- La mise en place de boucles et de transitions dynamiques.
+- La création d'agents capables d'utiliser des outils.
+- Le streaming des réponses.
+- La gestion de la mémoire conversationnelle.
+- La construction de workflows Agentic RAG.
+- La coordination de systèmes multi-agents.
+- L'intégration du Human-in-the-Loop.
+- L'expérimentation d'un système multi-agents médical à titre pédagogique.
+- L'utilisation de LangGraph Studio.
+- La création d'une interface utilisateur avec Streamlit.
 
-- addition
-- multiplication
+**Notebook principal :** `demo_langgraph.ipynb`
 
-Le serveur utilise le transport Streamable HTTP.
+*Remarque : les scénarios médicaux présentés dans les exemples sont des simulations pédagogiques et ne constituent pas des outils de diagnostic médical.*
 
-Il a été testé avec :
+## 5. Partie C — Communication avec le protocole MCP
 
-- MCP Inspector.
-- Un client Python LangChain.
-- Un workflow n8n utilisant Ollama.
+Cette partie consiste à développer un serveur MCP permettant à un agent IA d'accéder à des outils mathématiques externes.
 
-### Architecture
+### 5.1. Développement du serveur
+
+Le serveur MCP expose deux outils :
+
+- `addition` : effectue une opération d'addition.
+- `multiplication` : effectue une opération de multiplication.
+
+La communication repose sur le transport **Streamable HTTP**.
+
+### 5.2. Intégrations réalisées
+
+Le serveur a été expérimenté avec trois environnements :
+
+- **MCP Inspector :** exploration et test des outils exposés.
+- **Client Python avec LangChain :** connexion du serveur à un agent intelligent.
+- **n8n avec Ollama :** intégration des outils dans un workflow automatisé.
+
+### 5.3. Architecture de communication
 
 Client IA → Client MCP → Serveur MCP → Outils
 
-### Résultat validé
+### 5.4. Scénario de validation
 
-15 × 8 = 120
+Une opération de multiplication a été exécutée à travers l'agent :
 
-L'agent sélectionne automatiquement l'outil multiplication,
-transmet les arguments et récupère le résultat du serveur MCP.
+```text
+Entrée : 15 × 8
+Outil sélectionné : multiplication
+Résultat obtenu : 120
+```
 
-## 6. Partie D — Smart SAV AI
+Le test confirme que l'agent peut identifier l'outil approprié, transmettre les arguments nécessaires au serveur MCP et exploiter le résultat retourné.
 
-Smart SAV AI est une application intelligente de service
-après-vente pour des appareils électroniques.
+## 6. Partie D — Développement de Smart SAV AI
 
-Elle traite deux catégories de demandes :
+### 6.1. Présentation de l'application
 
-- Assistance documentaire.
-- Vérification de garantie.
+**Smart SAV AI** est une application intelligente destinée à assister les utilisateurs dans leurs demandes de service après-vente concernant des appareils électroniques.
 
-### Architecture du système
+Elle repose sur une architecture multi-agents permettant de traiter deux catégories principales de demandes :
+
+- **Assistance documentaire :** recherche d'informations dans les manuels techniques et interprétation de figures.
+- **Vérification de garantie :** consultation d'un registre local pour déterminer le statut de garantie d'un appareil.
+
+L'application combine LangGraph, MCP, RAG multimodal et CLIP afin de proposer un traitement spécialisé selon la nature de chaque demande.
+
+### 6.2. Architecture globale
+
+Le système s'organise autour d'un orchestrateur LangGraph qui dirige les requêtes vers les agents spécialisés.
 
 ```mermaid
 graph TD
     START --> O[Orchestrateur LangGraph]
-    O -->|documentation| D[Agent documentaire]
-    O -->|garantie| G[Agent garantie]
+    O -->|Documentation| D[Agent documentaire]
+    O -->|Garantie| G[Agent garantie]
     D --> M[Client MCP]
     M --> R[Serveur RAG multimodal]
     R --> DB[Manuels et figures]
@@ -123,38 +142,52 @@ graph TD
     O -->|Réponse disponible| END
 ```
 
-### Agent documentaire
+### 6.3. Agent documentaire
 
-L'agent documentaire utilise un outil distant rag_multimodal
-exposé par un serveur MCP.
+L'agent documentaire est chargé de répondre aux questions relatives au fonctionnement et au dépannage des appareils.
 
-Il récupère des passages documentaires et les descriptions
-des figures afin de générer une réponse sourcée.
+Il utilise un outil distant `rag_multimodal`, exposé par un serveur MCP, pour accéder aux ressources documentaires.
 
-### Agent garantie
+Son fonctionnement repose sur :
 
-L'agent garantie utilise l'outil local consulter_garantie.
+- La recherche de passages pertinents dans les manuels.
+- La récupération des informations associées aux figures.
+- L'exploitation des références documentaires.
+- La génération d'une réponse contextualisée et sourcée.
 
-Il consulte un registre JSON en lecture seule et vérifie
-la validité de la garantie à partir du numéro de série.
+### 6.4. Agent de vérification des garanties
 
-### Recherche visuelle avec CLIP
+L'agent garantie traite les demandes relatives à la couverture des appareils.
 
-CLIP transforme les images en vecteurs numériques.
+Il utilise l'outil local `consulter_garantie`, qui interroge un registre JSON en lecture seule.
 
-La similarité cosinus permet de comparer une image importée
-avec les figures documentaires.
+À partir du numéro de série fourni par l'utilisateur, il vérifie les informations disponibles et détermine si la garantie est encore valide.
 
-La référence de la figure la plus similaire est ensuite
-transmise au RAG documentaire.
+### 6.5. Recherche visuelle avec CLIP
 
-### Orchestrateur
+Le système intègre CLIP pour identifier les figures documentaires correspondant à une image fournie par l'utilisateur.
 
-L'orchestrateur LangGraph analyse la question,
-sélectionne un agent spécialisé et termine le workflow
-lorsqu'une réponse finale est disponible.
+Le processus comprend les étapes suivantes :
 
-## 7. Structure du projet
+1. Extraction des représentations vectorielles des images.
+2. Transformation de l'image importée en vecteur numérique.
+3. Calcul de la similarité cosinus entre les représentations.
+4. Sélection de la figure présentant la meilleure correspondance.
+5. Transmission de sa référence au système RAG documentaire.
+
+Cette approche permet d'associer une image à une figure du manuel et d'améliorer le contexte fourni à l'agent documentaire.
+
+### 6.6. Orchestration multi-agents
+
+L'orchestrateur LangGraph constitue le point central du système.
+
+Il analyse la demande de l'utilisateur, détermine la catégorie correspondante et dirige l'exécution vers l'agent spécialisé.
+
+Une fois le traitement terminé, la réponse est récupérée et le workflow atteint son état final.
+
+## 7. Organisation du dépôt
+
+Le projet est organisé de manière modulaire afin de séparer les notebooks pédagogiques, les démonstrations MCP, les composants LangGraph et l'application Smart SAV AI.
 
 ```text
 TP5-Agentic-AI-MCP/
@@ -188,22 +221,28 @@ TP5-Agentic-AI-MCP/
 └── README.md
 ```
 
-## 8. Installation
+## 8. Installation et configuration
 
-### Cloner le dépôt
+### 8.1. Récupération du projet
+
+Cloner le dépôt GitHub et accéder au répertoire du projet :
 
 ```bash
-git clone https://github.com/douaalakhsadi-star/TP5-Agentic-AI-MCP.git
+git clone https://github.com/HalimaElanjery/TP5-Agentic_AI_MCP.git
 cd TP5-Agentic-AI-MCP
 ```
 
-### Installer les dépendances
+### 8.2. Installation des dépendances
+
+Installer les dépendances déclarées dans le projet avec `uv` :
 
 ```bash
 uv sync
 ```
 
-### Télécharger les modèles Ollama
+### 8.3. Configuration des modèles Ollama
+
+Télécharger les modèles nécessaires :
 
 ```bash
 ollama pull qwen3:1.7b
@@ -211,71 +250,72 @@ ollama pull qwen3:4b
 ollama pull nomic-embed-text
 ```
 
-Ollama doit être installé et démarré.
+Ollama doit être installé et son service doit être démarré avant l'exécution des applications qui l'utilisent.
 
-Node.js est nécessaire pour MCP Inspector et n8n.
+### 8.4. Prérequis complémentaires
 
-Le modèle CLIP est téléchargé automatiquement lors
-de sa première utilisation.
+- Node.js est nécessaire pour exécuter MCP Inspector et n8n.
+- Le modèle CLIP est téléchargé automatiquement lors de sa première utilisation.
+- Certains exemples des notebooks nécessitent des clés API externes.
+- Le PDF du support de cours est requis pour les démonstrations RAG qui s'appuient sur ce document.
 
-Certains exemples des notebooks peuvent nécessiter
-des clés API externes et le PDF du support de cours.
-Les clés API doivent être configurées localement
-et ne doivent jamais être publiées sur GitHub.
+Les clés API doivent être configurées localement et ne doivent jamais être publiées dans le dépôt GitHub.
 
-## 9. Exécution
+## 9. Lancement des applications et des services
 
-### LangGraph Studio
+### 9.1. LangGraph Studio
 
 ```bash
 uv run langgraph dev
 ```
 
-### Chatbot Streamlit
+### 9.2. Chatbot RAG avec Streamlit
 
 ```bash
 uv run streamlit run app.py
 ```
 
-Adresse : http://localhost:8501
+Interface web : `http://localhost:8501`
 
-### Serveur MCP mathématique
+### 9.3. Serveur MCP mathématique
 
 ```bash
 uv run python mcp_demo/server.py
 ```
 
-Endpoint : http://127.0.0.1:8000/mcp
+Endpoint MCP : `http://127.0.0.1:8000/mcp`
 
-### Client MCP LangChain
+### 9.4. Client MCP avec LangChain
+
+Dans un autre terminal :
 
 ```bash
 uv run python mcp_demo/client.py
 ```
 
-### MCP Inspector
+### 9.5. MCP Inspector
 
 ```bash
 npx -y @modelcontextprotocol/inspector
 ```
 
-### n8n
+### 9.6. n8n
 
 ```bash
 npx -y n8n@2
 ```
 
-Adresse : http://localhost:5678
+Interface web : `http://localhost:5678`
 
-### Serveur MCP documentaire SAV
+### 9.7. Serveur MCP documentaire Smart SAV AI
 
 ```bash
 uv run python sav/mcp_server.py
 ```
 
-Endpoint : http://127.0.0.1:8001/mcp
+Endpoint MCP : `http://127.0.0.1:8001/mcp`
 
-### Test de l'orchestrateur SAV
+### 9.8. Test de l'orchestrateur Smart SAV AI
 
 Dans un autre terminal :
 
@@ -283,103 +323,119 @@ Dans un autre terminal :
 uv run python sav/orchestrateur.py
 ```
 
-### Test de CLIP
+### 9.9. Test du module CLIP
 
 ```bash
 uv run python sav/vision.py
 ```
 
-### Application Smart SAV AI
+### 9.10. Lancement de l'application Smart SAV AI
 
-En laissant le serveur MCP documentaire actif :
+Après avoir démarré le serveur MCP documentaire, lancer :
 
 ```bash
 uv run streamlit run sav/app_sav.py --server.port 8502
 ```
 
-Adresse : http://localhost:8502
+Interface web : `http://localhost:8502`
 
-## 10. Résultats obtenus
+## 10. Scénarios de validation et résultats
 
-### Scénario 1 — Assistance documentaire
+Plusieurs scénarios ont été exécutés afin de vérifier le fonctionnement des différents composants du système Smart SAV AI.
 
-Question :
+### 10.1. Scénario 1 — Assistance documentaire
 
-Mon imprimante PX-200 affiche un voyant clignotant.
-Que signifie le pictogramme sur la photo jointe ?
+**Question utilisateur :**
 
-Résultats :
+> Mon imprimante PX-200 affiche un voyant clignotant. Que signifie le pictogramme sur la photo jointe ?
 
-- Catégorie : documentation
-- Agent : agent_documentaire
-- Image : img_px200_01
-- Source : PX200-p4
-- Réponse : problème d'alimentation du papier
-- Statut : FINISH
+**Résultats obtenus :**
 
-### Scénario 2 — Vérification de garantie
+| Élément | Résultat |
+|---|---|
+| Catégorie détectée | Documentation |
+| Agent mobilisé | `agent_documentaire` |
+| Image identifiée | `img_px200_01` |
+| Référence documentaire | `PX200-p4` |
+| Réponse obtenue | Problème d'alimentation du papier |
+| Statut du workflow | `FINISH` |
 
-Question :
+Le système a identifié la figure correspondante et exploité les informations du manuel pour produire une réponse contextualisée.
 
-Est-ce que mon imprimante est encore sous garantie ?
-Son numéro de série est PX200-0042.
+### 10.2. Scénario 2 — Vérification de garantie
 
-Résultats :
+**Question utilisateur :**
 
-- Catégorie : garantie
-- Agent : agent_garantie
-- Garantie : active lors du test
-- Date d'expiration : 10/06/2028
-- Source : registre local des garanties
-- Statut : FINISH
+> Est-ce que mon imprimante est encore sous garantie ? Son numéro de série est PX200-0042.
 
-### Résultats CLIP
+**Résultats obtenus :**
 
-| Image | Similarité |
+| Élément | Résultat |
+|---|---|
+| Catégorie détectée | Garantie |
+| Agent mobilisé | `agent_garantie` |
+| Numéro de série | `PX200-0042` |
+| Statut de garantie | Active lors du test |
+| Date d'expiration | 10/06/2028 |
+| Source | Registre local des garanties |
+| Statut du workflow | `FINISH` |
+
+Le système a consulté le registre local et retourné les informations correspondant au numéro de série fourni.
+
+### 10.3. Scénario 3 — Évaluation de la recherche visuelle CLIP
+
+Les tests de recherche visuelle ont été effectués sur trois images documentaires.
+
+| Image de référence | Similarité cosinus |
 |---|---:|
-| img_px200_01 | 0.9971 |
-| img_px200_02 | 0.8624 |
-| img_px200_03 | 0.8375 |
+| `img_px200_01` | 0.9971 |
+| `img_px200_02` | 0.8624 |
+| `img_px200_03` | 0.8375 |
 
-Ces résultats ont été obtenus avec une image de référence
-redimensionnée.
+La meilleure correspondance obtenue est `img_px200_01`.
 
-La meilleure correspondance est img_px200_01.
+Ces scores ont été mesurés à partir d'une image de référence redimensionnée. Lors d'un test Streamlit utilisant l'image de référence originale, une similarité de `1.0000` a été obtenue.
 
-Le test Streamlit avec l'image de référence originale
-a obtenu une similarité de 1.0000.
+Les valeurs représentent des scores de similarité entre les représentations visuelles et non des probabilités de diagnostic.
 
-## 11. Limites
+### 10.4. Validation du chatbot Agentic RAG
 
-- Les manuels, pictogrammes et garanties sont fictifs.
-- Les scores CLIP représentent des similarités et non
-  des probabilités de diagnostic.
-- La recherche visuelle est réalisée dans l'interface SAV
-  avant l'appel du RAG distant.
-- Certains workflows utilisent un routage déterministe
-  ou des mécanismes de secours pour améliorer leur stabilité.
-- Certains tests secondaires des notebooks restent à confirmer.
- 
- ### Validation du chatbot Agentic RAG
+Un chatbot documentaire basé sur LangGraph a également été développé et testé.
 
-Le chatbot documentaire utilise LangGraph, Qwen3:1.7b, ChromaDB et Nomic Embed Text.
+**Technologies utilisées :**
 
-Il recherche les passages pertinents dans le support PDF du cours avant de générer une réponse.
+- LangGraph pour l'orchestration du workflow.
+- Qwen3:1.7b pour la génération des réponses.
+- ChromaDB pour la recherche vectorielle.
+- Nomic Embed Text pour la représentation des documents sous forme de vecteurs.
 
-Le graphe comprend trois nœuds :
+Le système exploite le support PDF du cours comme source documentaire. Il recherche les passages les plus pertinents avant de générer une réponse contextualisée.
 
-- agent_recherche
-- tools
-- generer_reponse
+Le graphe repose sur trois nœuds principaux :
 
-Le chatbot a été testé avec succès dans LangGraph Studio et dans une interface Streamlit permettant également de consulter les passages documentaires récupérés.
-## 12. Conclusion
+1. `agent_recherche` : analyse la demande et lance la recherche documentaire.
+2. `tools` : exécute les outils nécessaires à la récupération des passages.
+3. `generer_reponse` : construit une réponse à partir du contexte récupéré.
 
-Ce TP a permis de mettre en pratique les concepts
-d'intelligence artificielle agentique, de RAG multimodal,
-d'orchestration multi-agents et de communication MCP.
+Le chatbot a été testé avec succès dans **LangGraph Studio** ainsi que dans une interface **Streamlit**. Cette dernière permet également de consulter les passages documentaires récupérés.
 
-L'application Smart SAV AI démontre l'intégration
-de ces technologies dans un cas d'utilisation concret,
-avec une interface web permettant de traiter des demandes
-documentaires et de vérifier les garanties des appareils.
+## 11. Limites et considérations techniques
+
+Malgré les résultats obtenus, certaines limites doivent être prises en compte :
+
+- Les manuels techniques, les pictogrammes et les données de garantie utilisés sont fictifs et destinés aux démonstrations.
+- Les scores de similarité CLIP indiquent une proximité entre des représentations visuelles ; ils ne constituent pas des probabilités de diagnostic.
+- La recherche visuelle est effectuée dans l'interface Smart SAV AI avant l'appel du RAG distant.
+- Certains workflows reposent sur un routage déterministe ou des mécanismes de secours afin d'améliorer leur stabilité.
+- Certains tests secondaires présents dans les notebooks restent à confirmer.
+- Les performances des agents dépendent notamment des modèles utilisés, des ressources matérielles disponibles et de la qualité des données documentaires.
+
+## 12. Conclusion et perspectives
+
+Ce travail pratique a permis d'explorer et de mettre en œuvre plusieurs concepts fondamentaux de l'intelligence artificielle agentique : création d'agents avec LangChain, orchestration de workflows avec LangGraph, intégration d'outils externes via MCP et développement de systèmes de génération augmentée par récupération (RAG).
+
+La réalisation de **Smart SAV AI** constitue une mise en application concrète de ces concepts. Grâce à son architecture multi-agents, l'application est capable de distinguer les demandes documentaires des demandes de vérification de garantie et de mobiliser les composants spécialisés correspondants.
+
+L'intégration de CLIP apporte également une dimension visuelle au traitement des demandes, en facilitant la correspondance entre les images fournies par les utilisateurs et les figures présentes dans les manuels techniques.
+
+Ce projet constitue ainsi une expérience pratique de conception de systèmes intelligents modulaires, combinant raisonnement agentique, recherche documentaire, traitement multimodal et communication entre services.
